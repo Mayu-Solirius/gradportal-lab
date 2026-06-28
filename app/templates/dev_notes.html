@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Developer Notes</h2>
+  <p style="font-size:0.85rem; color:#888;">Internal notes — not for end users.</p>
+  <div class="notice" style="margin-top:20px;">
+    <strong>TODO:</strong>
+    <ul style="margin-top:8px; padding-left:20px; line-height:2.2;">
+      <li>Parameterise the SQL query in <code>/admin_login</code>.</li>
+      <li>Remove SSH credentials from the admin dashboard.</li>
+      <li>Remove the temporary backup archive from the web root.</li>
+      <li>Review developer sudo permissions before go-live.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

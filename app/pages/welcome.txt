@@ -1,0 +1,6 @@
+Welcome to GradPortal v1.0
+
+This is the internal graduate onboarding portal.
+Please contact your onboarding coordinator if you have any questions.
+
+-- GradPortal Team

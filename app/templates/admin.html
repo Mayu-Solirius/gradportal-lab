@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Admin Dashboard</h2>
+  <p>Welcome, Administrator. The following information is for authorised personnel only.</p>
+
+  <table>
+    <tr><th colspan="2">Temporary SSH Access &mdash; Deployment Testing</th></tr>
+    <tr><td>Host</td><td>this server</td></tr>
+    <tr><td>Username</td><td>developer</td></tr>
+    <tr><td>Password</td><td>Summer2026!</td></tr>
+  </table>
+
+  <div class="notice" style="margin-top:24px;">
+    <strong>TODO:</strong>
+    <ul style="margin-top:8px; padding-left:20px; line-height:2;">
+      <li>Move SSH credentials into a proper secret store.</li>
+      <li>Remove dangerous sudo permissions before production.</li>
+      <li>Parameterise the login query.</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:24px;">
+    <a href="/admin/diagnostics" class="btn">Network Diagnostics</a>
+  </p>
+</div>
+{% endblock %}

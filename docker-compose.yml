@@ -1,0 +1,7 @@
+services:
+  gradportal:
+    build: .
+    ports:
+      - "8080:80"
+      - "2222:22"
+    restart: unless-stopped
