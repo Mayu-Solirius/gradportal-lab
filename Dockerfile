@@ -1,16 +1,23 @@
 FROM ubuntu:22.04
 
+USER root
+
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Install Netcat so grads can attempt to launch a reverse shell
 RUN apt-get update && apt-get install -y \
-    python3 python3-pip \
+    python3 \
+    python3-pip \
     openssh-server \
     supervisor \
+    sudo \
+    cron \
     git \
     vim \
-    find \
+    findutils \
     zip \
     curl \
+    netcat \
     && rm -rf /var/lib/apt/lists/*
 
 # Create developer user
@@ -19,14 +26,18 @@ RUN useradd -m -s /bin/bash developer && \
     echo "root:RootMePlease2026!" | chpasswd
 
 # SSH setup
-RUN mkdir /var/run/sshd && \
+RUN mkdir -p /var/run/sshd && \
     sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin no/' /etc/ssh/sshd_config && \
     sed -i 's/#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config
 
 # App
 WORKDIR /app
 COPY app/ /app/
-RUN pip3 install -r requirements.txt
+
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Ensure static directory exists for backup.zip
+RUN mkdir -p /app/static
 
 # Flags
 RUN echo "HTB{easy_user_flag_gradportal}" > /home/developer/user.txt && \
@@ -36,8 +47,10 @@ RUN echo "HTB{easy_user_flag_gradportal}" > /home/developer/user.txt && \
     chmod 600 /root/root.txt
 
 # sudo rule: developer can run vim as root with no password
-RUN echo "developer ALL=(root) NOPASSWD: /usr/bin/vim" > /etc/sudoers.d/developer && \
-    chmod 440 /etc/sudoers.d/developer
+RUN mkdir -p /etc/sudoers.d && \
+    printf '%s\n' "developer ALL=(root) NOPASSWD: /usr/bin/vim" > /etc/sudoers.d/developer && \
+    chmod 0440 /etc/sudoers.d/developer && \
+    visudo -cf /etc/sudoers.d/developer
 
 # Secondary privesc: readable .env with root password
 RUN mkdir -p /etc/gradportal && \
@@ -85,5 +98,7 @@ COPY scripts/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
 EXPOSE 80 22
+
+USER root
 
 CMD ["/entrypoint.sh"]
