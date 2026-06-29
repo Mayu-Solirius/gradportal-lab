@@ -4,6 +4,7 @@ USER root
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Install Netcat so grads can attempt to launch a reverse shell
 RUN apt-get update && apt-get install -y \
     python3 \
     python3-pip \
@@ -16,6 +17,7 @@ RUN apt-get update && apt-get install -y \
     findutils \
     zip \
     curl \
+    netcat \
     && rm -rf /var/lib/apt/lists/*
 
 # Create developer user
